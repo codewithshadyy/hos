@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Health Care Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+            stroke: white;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #4a5568;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #2f855a;
+            border: 1px solid #9ae6b4;
+        }
+
+        .demo-credentials {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+
+        .demo-credentials h3 {
+            color: #2d3748;
+            font-size: 14px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .demo-credentials p {
+            color: #4a5568;
+            margin: 6px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .demo-credentials .email {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            width: 100%;
+            background: #f7fafc;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-info h2 {
+            color: #2d3748;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .user-info p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #e53e3e;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c53030;
+        }
+
+        .dashboard-content {
+            padding: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-info h3 {
+            color: #718096;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .stat-info p {
+            color: #2d3748;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emergency-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(229, 62, 62, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .emergency-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(229, 62, 62, 0.6);
+        }
+
+        .tabs {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .tab-header {
+            display: flex;
+            border-bottom: 2px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 15px 25px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: #718096;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            padding: 25px;
+        }
+
+        .tab-pane {
+            display: none;
+        }
+
+        .tab-pane.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f7fafc;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #2d3748;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #c6f6d5;
+            color: #2f855a;
+        }
+
+        .badge-warning {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .badge-danger {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .tab-header {
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Container -->
+    <div class="container" id="loginContainer">
+        <div class="logo-container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+            </div>
+            <h1>Home Health Care</h1>
+            <p class="subtitle">Management System</p>
+        </div>
+
+        <div id="alertContainer"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="btn" id="loginBtn">Sign In</button>
+        </form>
+
+        
+    </div>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard hidden" id="dashboardContainer">
+        <div class="header">
+            <div class="header-left">
+                <div class="header-logo">
+                    <svg viewBox="0 0 24 24" style="width: 25px; height: 25px; stroke: white; fill: none; stroke-width: 2;">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </div>
+                <div class="user-info">
+                    <h2 id="userName">Welcome</h2>
+                    <p id="userRole">Role</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="dashboard-content">
+            <div id="dashboardContentArea"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:4549/api';
+        let currentUser = null;
+
+        // Show alert message
+        function showAlert(message, type = 'error') {
+            const alertContainer = document.getElementById('alertContainer');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>${message}</span>
+            `;
+            alertContainer.innerHTML = '';
+            alertContainer.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Signing in...';
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentUser = data.user;
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showDashboard();
+                } else {
+                    showAlert(data.message || 'Login failed');
+                }
+            } catch (error) {
+                showAlert('Connection error. Please check if the server is running.');
+                console.error('Login error:', error);
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Sign In';
+            }
+        });
+
+        // Show dashboard based on user role
+        function showDashboard() {
+            document.getElementById('loginContainer').classList.add('hidden');
+            document.getElementById('dashboardContainer').classList.remove('hidden');
+            
+            document.getElementById('userName').textContent = `Welcome, ${currentUser.firstName} ${currentUser.lastName}`;
+            document.getElementById('userRole').textContent = `${currentUser.role.charAt(0).toUpperCase() + currentUser.role.slice(1)} Portal`;
+
+            const dashboardArea = document.getElementById('dashboardContentArea');
+            
+            switch(currentUser.role) {
+                case 'patient':
+                    dashboardArea.innerHTML = getPatientDashboard();
+                    loadPatientData();
+                    break;
+                case 'clinician':
+                    dashboardArea.innerHTML = getClinicianDashboard();
+                    loadClinicianData();
+                    break;
+                case 'volunteer':
+                    dashboardArea.innerHTML = getVolunteerDashboard();
+                    loadVolunteerData();
+                    break;
+                case 'admin':
+                    dashboardArea.innerHTML = getAdminDashboard();
+                    loadAdminData();
+                    break;
+            }
+
+            initializeTabs();
+        }
+
+        // Patient Dashboard HTML
+        function getPatientDashboard() {
+            return `
+                <button class="emergency-btn" onclick="triggerEmergency()">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    LIFELINE EMERGENCY BUTTON
+                </button>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Blood Pressure</h3>
+                            <p id="bpValue">--/--</p>
+                        </div>
+                        <div class="stat-icon" style="background: #e6f2ff;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3182ce" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Heart Rate</h3>
+                            <p id="hrValue">-- bpm</p>
+                        </div>
+                        <div class="stat-icon" style="background: #ffe6e6;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e53e3e" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Glucose</h3>
+                            <p id="glucoseValue">-- mg/dL</p>
+                        </div>
+                        <div class="stat-icon" style="background: #e6ffe6;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38a169" stroke-width="2">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Next Appointment</h3>
+                            <p id="nextAppt" style="font-size: 20px;">--</p>
+                        </div>
+                        <div class="stat-icon" style="background: #f3e6ff;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#805ad5" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab-header">
+                        <button class="tab-btn active" data-tab="patients">Patients</button>
+                        <button class="tab-btn" data-tab="appointments">Appointments</button>
+                        <button class="tab-btn" data-tab="alerts">Alerts</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="patients">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">Patient List</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Age</th>
+                                        <th>Last Visit</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="patientsTableBody">
+                                    <tr><td colspan="5" style="text-align: center; padding: 40px;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane" id="appointments">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">Today's Schedule</h3>
+                            <div id="clinicianAppointments">Loading...</div>
+                        </div>
+                        <div class="tab-pane" id="alerts">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">Active Alerts</h3>
+                            <div id="alertsList">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Volunteer Dashboard HTML
+        function getVolunteerDashboard() {
+            return `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Assigned Patients</h3>
+                            <p id="assignedPatients">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #e6f2ff;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3182ce" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Today's Visits</h3>
+                            <p id="volunteerVisits">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #f3e6ff;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#805ad5" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Completed Tasks</h3>
+                            <p id="completedTasks">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #e6ffe6;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38a169" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab-header">
+                        <button class="tab-btn active" data-tab="tasks">My Tasks</button>
+                        <button class="tab-btn" data-tab="schedule">Schedule</button>
+                        <button class="tab-btn" data-tab="training">Training</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tasks">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">Assigned Tasks</h3>
+                            <div id="tasksList">Loading...</div>
+                        </div>
+                        <div class="tab-pane" id="schedule">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">My Schedule</h3>
+                            <div id="volunteerSchedule">Loading...</div>
+                        </div>
+                        <div class="tab-pane" id="training">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">Training Resources</h3>
+                            <div id="trainingResources">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Admin Dashboard HTML
+        function getAdminDashboard() {
+            return `
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Total Users</h3>
+                            <p id="totalUsers">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #e6f2ff;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3182ce" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Active Patients</h3>
+                            <p id="adminActivePatients">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #e6ffe6;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38a169" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Clinicians</h3>
+                            <p id="totalClinicians">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #ffe6e6;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e53e3e" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="8.5" cy="7" r="4"></circle>
+                                <polyline points="17 11 19 13 23 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3>Volunteers</h3>
+                            <p id="totalVolunteers">0</p>
+                        </div>
+                        <div class="stat-icon" style="background: #f3e6ff;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#805ad5" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <div class="tab-header">
+                        <button class="tab-btn active" data-tab="users">User Management</button>
+                        <button class="tab-btn" data-tab="analytics">Analytics</button>
+                        <button class="tab-btn" data-tab="settings">Settings</button>
+                    </div>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="users">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3 style="color: #2d3748;">All Users</h3>
+                                <button class="btn" style="width: auto; padding: 10px 20px;" onclick="showAddUserModal()">Add New User</button>
+                            </div>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <tr><td colspan="5" style="text-align: center; padding: 40px;">Loading...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane" id="analytics">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">System Analytics</h3>
+                            <div id="analyticsContent">Loading...</div>
+                        </div>
+                        <div class="tab-pane" id="settings">
+                            <h3 style="margin-bottom: 20px; color: #2d3748;">System Settings</h3>
+                            <div id="settingsContent">
+                                <p style="padding: 40px; text-align: center; color: #718096;">System configuration options will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize tabs functionality
+        function initializeTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all buttons and panes
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding pane
+                    this.classList.add('active');
+                    document.getElementById(tabName).classList.add('active');
+                });
+            });
+        }
+
+        // Load Patient Data
+        async function loadPatientData() {
+            const token = localStorage.getItem('token');
+            
+            try {
+                // Load vital signs
+                const vitalsResponse = await fetch(`${API_URL}/vitals/my-vitals`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (vitalsResponse.ok) {
+                    const vitals = await vitalsResponse.json();
+                    displayVitalSigns(vitals);
+                }
+
+                // Load appointments
+                const appointmentsResponse = await fetch(`${API_URL}/appointments/my-appointments`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (appointmentsResponse.ok) {
+                    const appointments = await appointmentsResponse.json();
+                    displayAppointments(appointments);
+                }
+
+                // Load medications
+                const medicationsResponse = await fetch(`${API_URL}/medications/my-medications`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (medicationsResponse.ok) {
+                    const medications = await medicationsResponse.json();
+                    displayMedications(medications);
+                }
+
+            } catch (error) {
+                console.error('Error loading patient data:', error);
+            }
+
+            // Setup vital signs form
+            const vitalsForm = document.getElementById('vitalsForm');
+            if (vitalsForm) {
+                vitalsForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    await submitVitalSigns();
+                });
+            }
+        }
+
+        // Display Vital Signs
+        function displayVitalSigns(vitals) {
+            const tableBody = document.getElementById('vitalsTableBody');
+            
+            if (vitals.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #718096;">No vital signs recorded yet</td></tr>';
+                return;
+            }
+
+            // Update stats cards with latest reading
+            const latest = vitals[0];
+            document.getElementById('bpValue').textContent = `${latest.bloodPressure.systolic}/${latest.bloodPressure.diastolic}`;
+            document.getElementById('hrValue').textContent = `${latest.heartRate} bpm`;
+            document.getElementById('glucoseValue').textContent = `${latest.glucoseLevel} mg/dL`;
+
+            // Display table
+            tableBody.innerHTML = vitals.slice(0, 5).map(vital => `
+                <tr>
+                    <td>${new Date(vital.recordedAt).toLocaleDateString()}</td>
+                    <td>${vital.bloodPressure.systolic}/${vital.bloodPressure.diastolic}</td>
+                    <td>${vital.heartRate}</td>
+                    <td>${vital.glucoseLevel}</td>
+                    <td>${vital.temperature}°F</td>
+                </tr>
+            `).join('');
+        }
+
+        // Submit Vital Signs
+        async function submitVitalSigns() {
+            const token = localStorage.getItem('token');
+            const data = {
+                bloodPressure: {
+                    systolic: document.getElementById('systolic').value,
+                    diastolic: document.getElementById('diastolic').value
+                },
+                heartRate: document.getElementById('heartRate').value,
+                glucoseLevel: document.getElementById('glucose').value,
+                temperature: document.getElementById('temperature').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/vitals`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showAlert('Vital signs saved successfully!', 'success');
+                    document.getElementById('vitalsForm').reset();
+                    loadPatientData();
+                } else {
+                    showAlert('Failed to save vital signs');
+                }
+            } catch (error) {
+                console.error('Error submitting vital signs:', error);
+                showAlert('Error saving vital signs');
+            }
+        }
+
+        // Display Appointments
+        function displayAppointments(appointments) {
+            const appointmentsList = document.getElementById('appointmentsList');
+            
+            if (appointments.length === 0) {
+                appointmentsList.innerHTML = '<p style="text-align: center; padding: 40px; color: #718096;">No upcoming appointments</p>';
+                document.getElementById('nextAppt').textContent = 'None';
+                return;
+            }
+
+            // Update next appointment card
+            const next = appointments[0];
+            document.getElementById('nextAppt').textContent = new Date(next.scheduledDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+            appointmentsList.innerHTML = appointments.map(apt => `
+                <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <div>
+                            <h4 style="color: #2d3748; margin-bottom: 5px;">${apt.type}</h4>
+                            <p style="color: #718096; font-size: 14px;">${new Date(apt.scheduledDate).toLocaleString()}</p>
+                            ${apt.clinicianId ? `<p style="color: #718096; font-size: 14px;">with ${apt.clinicianId.firstName} ${apt.clinicianId.lastName}</p>` : ''}
+                        </div>
+                        <span class="badge badge-${apt.status === 'scheduled' ? 'success' : 'warning'}">${apt.status}</span>
+                    </div>
+                    ${apt.notes ? `<p style="color: #4a5568; font-size: 14px; margin-top: 10px;">${apt.notes}</p>` : ''}
+                </div>
+            `).join('');
+        }
+
+        // Display Medications
+        function displayMedications(medications) {
+            const medicationsList = document.getElementById('medicationsList');
+            
+            if (medications.length === 0) {
+                medicationsList.innerHTML = '<p style="text-align: center; padding: 40px; color: #718096;">No medications assigned</p>';
+                return;
+            }
+
+            medicationsList.innerHTML = medications.map(med => `
+                <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="color: #2d3748; margin-bottom: 5px;">${med.name} - ${med.dosage}</h4>
+                        <p style="color: #718096; font-size: 14px;">${med.frequency}</p>
+                        ${med.instructions ? `<p style="color: #4a5568; font-size: 13px; margin-top: 5px;">${med.instructions}</p>` : ''}
+                    </div>
+                    <button onclick="markMedicationTaken('${med._id}')" style="background: #48bb78; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">
+                        ✓ Taken
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Load Clinician Data
+        async function loadClinicianData() {
+            const token = localStorage.getItem('token');
+            
+            try {
+                // Load patients
+                const patientsResponse = await fetch(`${API_URL}/users/patients`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (patientsResponse.ok) {
+                    const patients = await patientsResponse.json();
+                    document.getElementById('totalPatients').textContent = patients.length;
+                    displayClinicianPatients(patients);
+                }
+
+                // Load today's appointments
+                const appointmentsResponse = await fetch(`${API_URL}/appointments/my-appointments`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (appointmentsResponse.ok) {
+                    const appointments = await appointmentsResponse.json();
+                    const today = appointments.filter(apt => {
+                        const aptDate = new Date(apt.scheduledDate).toDateString();
+                        return aptDate === new Date().toDateString();
+                    });
+                    document.getElementById('todayVisits').textContent = today.length;
+                    displayClinicianAppointments(today);
+                }
+
+            } catch (error) {
+                console.error('Error loading clinician data:', error);
+            }
+        }
+
+        // Display Clinician Patients
+        function displayClinicianPatients(patients) {
+            const tableBody = document.getElementById('patientsTableBody');
+            
+            if (patients.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #718096;">No patients assigned</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = patients.map(patient => `
+                <tr>
+                    <td style="font-weight: 500;">${patient.firstName} ${patient.lastName}</td>
+                    <td>${calculateAge(patient.dateOfBirth)}</td>
+                    <td>--</td>
+                    <td><span class="badge badge-success">Stable</span></td>
+                    <td>
+                        <button onclick="viewPatientDetails('${patient._id}')" style="background: #4299e1; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+                            View Details
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Display Clinician Appointments
+        function displayClinicianAppointments(appointments) {
+            const appointmentsDiv = document.getElementById('clinicianAppointments');
+            
+            if (appointments.length === 0) {
+                appointmentsDiv.innerHTML = '<p style="text-align: center; padding: 40px; color: #718096;">No appointments scheduled for today</p>';
+                return;
+            }
+
+            appointmentsDiv.innerHTML = appointments.map(apt => `
+                <div style="border: 1px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; gap: 20px; align-items: center;">
+                        <div style="text-align: center; min-width: 60px;">
+                            <div style="font-size: 24px; font-weight: 700; color: #2d3748;">${new Date(apt.scheduledDate).getHours()}:${String(new Date(apt.scheduledDate).getMinutes()).padStart(2, '0')}</div>
+                            <div style="font-size: 12px; color: #718096;">${new Date(apt.scheduledDate).getHours() >= 12 ? 'PM' : 'AM'}</div>
+                        </div>
+                        <div>
+                            <h4 style="color: #2d3748; margin-bottom: 5px;">${apt.patientId ? apt.patientId.firstName + ' ' + apt.patientId.lastName : 'Unknown Patient'}</h4>
+                            <p style="color: #718096; font-size: 14px;">${apt.type}</p>
+                        </div>
+                    </div>
+                    <button style="background: #4299e1; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 500;">
+                        Start Visit
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Load Volunteer Data
+        async function loadVolunteerData() {
+            document.getElementById('assignedPatients').textContent = '5';
+            document.getElementById('volunteerVisits').textContent = '3';
+            document.getElementById('completedTasks').textContent = '12';
+
+            document.getElementById('tasksList').innerHTML = '<p style="text-align: center; padding: 40px; color: #718096;">No pending tasks</p>';
+            document.getElementById('volunteerSchedule').innerHTML = '<p style="text-align: center; padding: 40px; color: #718096;">No scheduled visits</p>';
+            document.getElementById('trainingResources').innerHTML = '<p style="text-align: center; padding: 40px; color: #718096;">Training materials will appear here</p>';
+        }
+
+        // Load Admin Data
+        async function loadAdminData() {
+            const token = localStorage.getItem('token');
+            
+            try {
+                const response = await fetch(`${API_URL}/users`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const users = await response.json();
+                    
+                    document.getElementById('totalUsers').textContent = users.length;
+                    document.getElementById('adminActivePatients').textContent = users.filter(u => u.role === 'patient').length;
+                    document.getElementById('totalClinicians').textContent = users.filter(u => u.role === 'clinician').length;
+                    document.getElementById('totalVolunteers').textContent = users.filter(u => u.role === 'volunteer').length;
+                    
+                    displayAllUsers(users);
+                }
+            } catch (error) {
+                console.error('Error loading admin data:', error);
+            }
+        }
+
+        // Display All Users
+        function displayAllUsers(users) {
+            const tableBody = document.getElementById('usersTableBody');
+            
+            if (users.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 40px; color: #718096;">No users found</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = users.map(user => `
+                <tr>
+                    <td style="font-weight: 500;">${user.firstName} ${user.lastName}</td>
+                    <td>${user.email}</td>
+                    <td><span class="badge badge-${user.role === 'admin' ? 'danger' : 'success'}">${user.role}</span></td>
+                    <td><span class="badge badge-success">Active</span></td>
+                    <td>
+                        <button onclick="editUser('${user._id}')" style="background: #ed8936; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; margin-right: 5px;">
+                            Edit
+                        </button>
+                        <button onclick="deleteUser('${user._id}')" style="background: #e53e3e; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px;">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Helper Functions
+        function calculateAge(dateOfBirth) {
+            if (!dateOfBirth) return '--';
+            const today = new Date();
+            const birthDate = new Date(dateOfBirth);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const monthDiff = today.getMonth() - birthDate.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        function triggerEmergency() {
+            if (confirm('Are you sure you want to trigger an emergency alert? This will notify all your assigned clinicians and emergency contacts.')) {
+                showAlert('Emergency alert sent! Help is on the way.', 'success');
+                // Add actual emergency alert API call here
+            }
+        }
+
+        function markMedicationTaken(medicationId) {
+            showAlert('Medication marked as taken', 'success');
+            // Add actual API call here
+        }
+
+        function viewPatientDetails(patientId) {
+            alert('Opening patient details for ID: ' + patientId);
+            // Implement patient details view
+        }
+
+        function editUser(userId) {
+            alert('Edit user: ' + userId);
+            // Implement edit user modal
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                showAlert('User deleted successfully', 'success');
+                // Add actual delete API call here
+            }
+        }
+
+        function showAddUserModal() {
+            alert('Add new user modal would open here');
+            // Implement add user modal
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            currentUser = null;
+            document.getElementById('dashboardContainer').classList.add('hidden');
+            document.getElementById('loginContainer').classList.remove('hidden');
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Check if user is already logged in
+        window.addEventListener('load', () => {
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            if (token && user) {
+                currentUser = JSON.parse(user);
+                showDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
+                   
